@@ -1,0 +1,31 @@
+[package]
+name = "datacircle"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "Rust client for the Datacircle API: find the best GTM APIs. No key. The best providers for each kind of API: address validation, amazon product, amazon search, app store, app store review, app store search, backlink, business verification, capterra review, company discovery, company enrichment, company funding, company hierarchy, domain authority, ebay product, email finder, email verification, g2 review, gemini scraper, github repository, google ai mode scraper, google play, google shopping product, image search, keyword research, linkedin company data, linkedin company search, linkedin job search, linkedin people search, linkedin person recommendation, linkedin profile, linkedin profile post, local business search, news, people enrichment, phone finder, phone validation, ranked keywords, related keywords, serp, similar people, web scraping, web search, website traffic, x twitter post, x twitter profile and youtube channel APIs."
+license = "MIT"
+repository = "https://github.com/waynehamadi/datacircle-rust"
+homepage = "https://datacircle.dev"
+documentation = "https://docs.rs/datacircle"
+readme = "README.md"
+keywords = ["serp", "web-scraping", "email-finder", "linkedin", "gtm"]
+categories = ["api-bindings", "web-programming::http-client"]
+exclude = [".github"]
+
+[features]
+default = ["rustls"]
+# The TLS of the calls to the API.
+rustls = ["reqwest/rustls"]
+native-tls = ["reqwest/native-tls"]
+
+[dependencies]
+# gzip: the client asks for packed answers and unpacks them, as some pass 10 MB whole.
+reqwest = { version = "0.13", default-features = false, features = ["charset", "gzip", "http2", "system-proxy"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["time"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "io-util", "time"] }
+flate2 = "1"
