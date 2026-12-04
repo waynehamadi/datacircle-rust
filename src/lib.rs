@@ -6,7 +6,7 @@
 //! ```no_run
 //! # async fn run() -> Result<(), datacircle::Error> {
 //! let datacircle = datacircle::Client::new();
-//! let apis = datacircle.apis().await?; // every API we benchmark
+//! let apis = datacircle.apis().await?; // the list of benchmarked APIs
 //! let best = datacircle.best("serp", Some(3)).await?; // the best providers for one API
 //! let plans = datacircle
 //!     .plans(&datacircle::PlanSearch { api: Some("email-finder".into()), sort: Some(datacircle::Sort::Price), limit: Some(5), ..Default::default() })
@@ -160,7 +160,7 @@ impl Client {
         }
     }
 
-    /// `GET /apis`: every API we benchmark.
+    /// `GET /apis`: the list of benchmarked APIs.
     pub async fn apis(&self) -> Result<Value, Error> {
         self.get("/apis", &[]).await
     }
